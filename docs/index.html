@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Training Studio · Run, serve and train local AI models</title>
+<meta name="description" content="Chat with any local model, serve it to your apps through OpenAI- and Anthropic-compatible APIs, and fine-tune it on your own task. Windows, Linux and macOS. Free, no cloud.">
+<meta property="og:title" content="Local Training Studio">
+<meta property="og:description" content="Run, serve and train local AI models in one free app. Private, on your computer.">
+<meta property="og:image" content="assets/result-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #0c1016; --panel: #151b24; --raised: #1b2330; --edge: #263040;
+    --text: #eef2f8; --muted: #a9b4c6; --teal: #5ee6c0; --teal-soft: #173a35; --amber: #f5c26b;
+    --radius: 20px; --max: 1120px;
+    --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); }
+  a:focus-visible, .button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 12px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+  .brand { display: flex; gap: 12px; align-items: center; font-weight: 700; color: var(--text); text-decoration: none; }
+  .brand svg { flex: none; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 72px 0 48px; background: radial-gradient(900px 420px at 20% 0%, #123a34 0%, transparent 70%); }
+  .eyebrow { color: var(--teal); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+  h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -.025em; margin: 12px 0 20px; max-width: 14ch; }
+  .lede { font-size: 21px; color: var(--muted); max-width: 40ch; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .button { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 17px; }
+  .button.primary { background: var(--teal); color: #08241e; }
+  .button.primary:hover { background: #8ff3d6; }
+  .button.secondary { background: var(--raised); color: var(--text); }
+  .button.secondary:hover { background: #2a3546; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .hero-shot { margin-top: 56px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--edge); box-shadow: 0 40px 120px rgba(0,0,0,.5); }
+  .hero-shot img, .hero-shot video { display: block; width: 100%; height: auto; }
+  section { padding: 88px 0; }
+  h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; }
+  .section-lede { color: var(--muted); font-size: 19px; max-width: 60ch; margin: 0 0 40px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat { background: var(--panel); border-radius: var(--radius); padding: 28px; }
+  .stat .big { font-size: 44px; font-weight: 700; color: var(--teal); letter-spacing: -.02em; line-height: 1.1; }
+  .stat .what { margin-top: 8px; font-weight: 600; }
+  .stat .how { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+  .step { background: var(--panel); border-radius: var(--radius); padding: 24px; }
+  .step::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-weight: 700; margin-bottom: 14px; }
+  .step h3, .feature h3 { margin: 0 0 6px; font-size: 19px; }
+  .step p, .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { background: var(--panel); border-radius: var(--radius); padding: 24px; }
+  .feature .icon { font-size: 22px; margin-bottom: 10px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .split img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--edge); }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
+  th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--edge); }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  td.yes { color: var(--teal); font-weight: 600; }
+  td.no { color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .faq details { background: var(--panel); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); margin: 10px 0 0; }
+  pre.code { background: #0a0e13; border: 1px solid var(--edge); border-radius: 16px; padding: 20px 22px; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; color: #d7e0ee; margin: 0; }
+  pre.code .c { color: #6f7c90; }
+  .split > * { min-width: 0; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .92em; }
+  .cta { text-align: center; background: radial-gradient(700px 300px at 50% 0%, #123a34 0%, transparent 70%); }
+  .cta .actions { justify-content: center; }
+  footer { color: var(--muted); font-size: 14px; padding: 40px 0 56px; border-top: 1px solid var(--edge); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 860px) {
+    .proof, .features, .split { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } table { font-size: 14px; } th, td { padding: 12px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#">
+    <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#173a35"/><polyline points="10,26 17,19 23,23 31,13" fill="none" stroke="#5ee6c0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="3" fill="#5ee6c0"/></svg>
+    Local Training Studio
+  </a>
+  <nav aria-label="Sections"><a href="#run">Run</a><a href="#api">API</a><a href="#train">Train</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Free · MIT License · Windows, Linux and macOS</div>
+      <h1>Run, serve and train local AI models.</h1>
+      <p class="lede">Chat with any open model on your own computer, give your apps an OpenAI- and Anthropic-compatible API, and fine-tune a model on your own task, with proof it got better. One app. No cloud.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/GaneshShankaran-collab/local-training-studio/releases/latest">Download</a>
+        <a class="button secondary" href="#run">See what it does</a>
+      </div>
+      <p class="fine">Windows 10 or 11, Linux or macOS · Chat and the API run on any recent computer · Training needs an NVIDIA GPU with 6 GB or more.</p>
+      <div class="hero-shot"><video src="assets/demo.mp4" poster="assets/poster.png" autoplay muted loop playsinline width="1920" height="1080" aria-label="A 19-second tour: pick a dataset, train on your GPU, see 0 to 187 right out of 256, share the result, and chat with the model in Ollama."></video></div>
+    </div>
+  </div>
+
+  <section id="run">
+    <div class="wrap">
+      <h2>Every open model, on your computer.</h2>
+      <p class="section-lede">Studio runs models with its own engine (llama.cpp, checked against its published checksum) on NVIDIA, AMD, Intel and Apple GPUs or the CPU, and with Apple's MLX on Apple Silicon. It also runs every model Ollama has already downloaded, without downloading it again.</p>
+      <div class="features">
+        <div class="feature"><div class="icon" aria-hidden="true">💬</div><h3>Chat and compare</h3><p>Streaming answers, folded thinking, speed for every answer, and two models side by side on the same messages.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">📄</div><h3>Ask your documents</h3><p>Attach PDFs, Word files and code. Answers cite the file and page. No embedding model or upload needed.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">🖼️</div><h3>Pictures</h3><p>Show pictures to models that can see, such as Gemma 3 and Qwen3-VL.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">🛠️</div><h3>Tools and MCP</h3><p>A clock, an exact calculator and any MCP server. Anything that acts asks Allow, Always Allow or Deny first.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">🔎</div><h3>Any model on Hugging Face</h3><p>Search GGUF or MLX models, pick the exact quantization, and see whether it fits your GPU before you download. Large split models included.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">⌨️</div><h3>Command line</h3><p><code>studio pull</code>, <code>studio chat</code> with documents, pictures, JSON and tools, <code>studio compare</code> and <code>studio serve</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="api">
+    <div class="wrap split">
+      <div>
+        <h2>One local API for all your tools.</h2>
+        <p class="section-lede">Start the server in Studio or with <code>studio serve</code>. It speaks the OpenAI API (chat, completions, embeddings, tools, JSON output) and the Anthropic Messages API, so OpenAI SDKs, Continue, Cline, Open WebUI, the GitHub Copilot app and Claude Code can all use your local models. Models load on the first request and unload when idle.</p>
+      </div>
+<pre class="code"><span class="c"># OpenAI-compatible</span>
+curl http://127.0.0.1:1235/v1/chat/completions \
+  -d '{"model": "qwen3:8b",
+       "messages": [{"role": "user", "content": "Hi"}]}'
+
+<span class="c"># Anthropic-compatible (Claude Code)</span>
+ANTHROPIC_BASE_URL=http://127.0.0.1:1235 \
+  claude --model qwen3-coder:30b</pre>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <h2 id="train">Then teach a model your task.</h2>
+      <p class="section-lede">Bring a spreadsheet of examples, or pick an open dataset. Studio keeps a fifth of your examples aside, scores the model on them before and after training, and tells you in plain words whether it got better. These are real runs on one RTX PRO 5000.</p>
+      <div class="proof">
+        <div class="stat"><div class="big">0% → 73%</div><div class="what">Bank support intents, 77 labels</div><div class="how">Qwen3 8B, 1,744 examples from the built-in dataset library, 13 minutes from start to result.</div></div>
+        <div class="stat"><div class="big">63 → 72</div><div class="what">Out of 80 unseen support messages</div><div class="how">15 real examples, then 30 more drafted by the local model with Write more examples.</div></div>
+        <div class="stat"><div class="big">Same score</div><div class="what">In Ollama as in Studio</div><div class="how">187 of 256 after export, with only the customer's message sent. The instruction is built in.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Four steps. Studio picks the settings.</h2>
+      <p class="section-lede">You never choose a learning rate, a LoRA rank or a token limit. Studio chooses them from your data and keeps the checkpoint that scores best on examples it never trained on.</p>
+      <div class="steps">
+        <div class="step"><h3>Choose data</h3><p>An open dataset, your CSV or Excel file, or rows pasted from a spreadsheet. A data check catches typos, rare labels and swapped columns.</p></div>
+        <div class="step"><h3>Pick a model</h3><p>One click picks the strongest model that fits your GPU. On 8–12 GB cards that is Qwen3 4B, which scored 190 of 256 on the bank test.</p></div>
+        <div class="step"><h3>Train</h3><p>Live curves while it learns. Short tasks finish in minutes.</p></div>
+        <div class="step"><h3>Test &amp; use</h3><p>A before-and-after score, a blind side-by-side review for free-text tasks, then one click into Ollama.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything a first model needs.</h2>
+      <p class="section-lede">Built for people who use local models but have never fine-tuned one.</p>
+      <div class="features">
+        <div class="feature"><div class="icon" aria-hidden="true">📚</div><h3>Open dataset library</h3><p>Ready-to-train datasets whose licenses allow commercial use, plus search across public Hugging Face datasets with each license shown.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">✍️</div><h3>Write more examples</h3><p>Only have 15 examples? The local model drafts more in the same style. Drafts train the model but never grade it.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">🩺</div><h3>Data check</h3><p>Finds the mistakes that quietly ruin a model: label typos, mixed spellings, rare labels, one label taking over.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">⚖️</div><h3>Blind review</h3><p>For rewrites and replies, pick the better of two answers without knowing which model wrote which.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">🦙</div><h3>One click to Ollama</h3><p>Your model appears in Ollama and every app that uses it, with your instruction built in. Choose best quality or a smaller file.</p></div>
+        <div class="feature"><div class="icon" aria-hidden="true">🔒</div><h3>Private by design</h3><p>Your examples never leave your PC. No account and no upload. Anonymous usage statistics only if you say yes, and never your data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Share what you built.</h2>
+        <p class="section-lede">After a comparison, save a result card with your before-and-after score. It shows the task, the scores and the model, never your examples.</p>
+      </div>
+      <img src="assets/result-card.png" alt="Result card: Bank customer questions to 77 intents, 0% before training, 73% after, plus 73 points." width="1200" height="630">
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>Studio and LM Studio.</h2>
+      <p class="section-lede">LM Studio is an excellent app for running local models. Studio does that too, and adds the part that comes next: making a model better at your own task, and proving it.</p>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">LM Studio</th><th scope="col">Local Training Studio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chat with local GGUF models on its own engine</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Apple MLX on Apple Silicon</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">OpenAI-compatible local server</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">MCP tools with approval</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Runs the models Ollama already downloaded, in place</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Fine-tune a model on your own data, no code</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Before-and-after score on unseen examples</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">App source code</th><td class="no">Closed</td><td class="yes">MIT License</td></tr>
+          <tr><th scope="row">Code-signed installers</th><td class="yes">Yes</td><td class="no">Not yet</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">LM Studio is a trademark of its owner. Compared with LM Studio's public documentation, November 2026; tell us if something here is out of date.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Does my data leave my PC?</summary><p>No. Chat, documents, the API, training, testing and export all run locally. Studio only goes online to download models and the datasets you choose, and to check for updates. If you agree, it also sends anonymous usage statistics (which steps you use, timings, model names, errors), never your data. You can see exactly what is sent under Help → Usage statistics.</p></details>
+      <details><summary>What do I need?</summary><p>For chat, models and the API: Windows 10 or 11, Linux, or macOS, on any recent computer (NVIDIA, AMD, Intel or Apple GPUs, or the CPU). The Windows installer brings its own Python; on Linux and macOS, run <code>bash install.sh</code> with Python 3.10 or newer. Training needs an NVIDIA GPU with 6 GB or more, on Windows or Linux; you can add it later from inside Studio.</p></details>
+      <details><summary>Which models can I train?</summary><p>Qwen2.5 0.5B, Qwen2.5-Coder 1.5B, Qwen3 4B and Qwen3 8B (all Apache-2.0), and more for large GPUs. Each model's license is shown in Studio; a model you train keeps its base model's terms.</p></details>
+      <details><summary>How many examples do I need?</summary><p>10 at the very least, 50 or more for good results. With fewer, Write more examples drafts additional ones in your style.</p></details>
+      <details><summary>What does it cost?</summary><p>Studio is free, for home and for work, under the MIT License.</p></details>
+      <details><summary>Why does Windows warn me when I install it?</summary><p>Beta builds are not code-signed yet, so Windows SmartScreen asks you to confirm. Click More info, then Run anyway. On PCs with Windows Smart App Control, Studio uses Ollama to run models until signed builds arrive.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Your models. Your computer. Your task.</h2>
+      <p class="section-lede" style="margin-left:auto;margin-right:auto">Chat in a minute, serve your apps in two, and train your first model this afternoon.</p>
+      <div class="actions"><a class="button primary" href="https://github.com/GaneshShankaran-collab/local-training-studio/releases/latest">Download for Windows, Linux or macOS</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Technolab · MIT License</span><span><a href="https://github.com/GaneshShankaran-collab/local-training-studio">Releases on GitHub</a></span></div>
+</footer>
+</body>
+</html>
