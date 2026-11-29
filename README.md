@@ -12,8 +12,9 @@ This repository holds Studio's **releases and documentation**. Download the app 
 1. Download the latest **LocalTrainingStudio-&lt;version&gt;.zip** from
    [Releases](https://github.com/GaneshShankaran-collab/local-training-studio/releases/latest) and
    extract it to a folder you will keep, such as `Documents\LocalTrainingStudio`.
-2. Double-click **Install Local Training Studio.cmd**. The first install downloads about 3.2 GB and
-   takes 10–20 minutes. If Windows shows "Windows protected your PC", click **More info → Run
+2. Double-click **Install Local Training Studio.cmd**. On a PC with an NVIDIA GPU, the first install
+   downloads about 3.2 GB for training and takes 10–20 minutes; on any other PC it installs Chat, Models
+   and the local API in a few minutes (add training later from **Train**). If Windows shows "Windows protected your PC", click **More info → Run
    anyway** (beta builds are not code-signed yet).
 3. Studio opens in its own window with three areas: **Chat**, **Models** and **Train**.
 
@@ -46,6 +47,9 @@ ZIP over your install folder and run the installer again.
   downloaded, on Windows, Linux and macOS, plus large models split into several files. Ollama is optional.
 - **Apple MLX on Macs:** install Apple's own engine from inside Studio and download MLX models from
   Hugging Face.
+- **Local API server:** OpenAI- and Anthropic-compatible, for OpenAI SDKs, Continue, Cline, the GitHub
+  Copilot app and Claude Code. Start it in **Models** or with `studio serve`.
+- **Pick the exact model file:** every quantization on Hugging Face, with its size and whether it fits.
 - **Tested on every change** on clean Windows, Linux and macOS machines, with real model answers.
 - **Tools:** models can use a clock, an exact calculator, Studio's video tool and any MCP server; anything
   that acts asks you first. JSON and schema answers, presets, and a command line (`studio`).
