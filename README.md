@@ -37,8 +37,14 @@ ZIP over your install folder and run the installer again.
 
 **Chat and Models**
 
-- **Chat** with any local model, with streaming answers, code blocks, speed per answer, Regenerate,
-  Edit and Export. **Compare** two models side by side on the same messages.
+- **Chat** with any local model, with streaming answers, code blocks and speed per answer. **Compare** two
+  models side by side on the same messages.
+- **Branches:** edit any message or regenerate any answer and keep every version; **‹ 1/3 ›** switches.
+  **Search** every chat, export as Markdown or JSON, and import chats.
+- **Settings for each model:** system prompt, sampling (Top P, Top K, Min P, repeat penalty, longest
+  answer, stop words), context and GPU layers, used by new chats and by the local API server.
+- **Faster answers with a draft model** (speculative decoding): a small model of the same family guesses
+  ahead and the big one checks it, for the same answers, faster.
 - **Ask your documents:** attach PDFs, Word files and code; answers cite the file and page.
 - **Pictures:** show pictures to models that can see, such as Gemma 3.
 - **Models:** see what is installed and in memory and how each fits your GPU; download hand-picked
