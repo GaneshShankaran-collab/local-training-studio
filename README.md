@@ -1,8 +1,10 @@
 # Local Training Studio
 
-**Run, compare and teach local AI models on your own PC: chat with any model, ask your documents,
-train a model on your task with proof that it got better, train video styles, and use it all in the
-GitHub Copilot app, VS Code or your own app.** No code, no cloud: your data never leaves your machine.
+**The local AI studio for developers.** Run any open model on your own computer, build on it from
+Python, JavaScript or any OpenAI or Anthropic SDK, and fine-tune it on your own task with proof that it
+got better. Free and MIT licensed, on Windows, Linux and macOS: your data never leaves your machine.
+
+**Website:** https://ganeshshankaran-collab.github.io/local-training-studio/
 
 This repository holds Studio's **releases and documentation**. Download the app from
 [Releases](https://github.com/GaneshShankaran-collab/local-training-studio/releases/latest).
@@ -53,6 +55,14 @@ ZIP over your install folder and run the installer again.
   downloaded, on Windows, Linux and macOS, plus large models split into several files. Ollama is optional.
 - **Apple MLX on Macs:** install Apple's own engine from inside Studio and download MLX models from
   Hugging Face.
+- **Python and JavaScript libraries** (in `sdk/` of the download, no dependencies): streaming,
+  conversations, tools your model calls, JSON-schema answers, embeddings, and loading, settings and
+  downloads for every model, in a few lines:
+
+  ```python
+  from local_training_studio import Studio
+  print(Studio().model("qwen3:8b").respond("What is a Python decorator?").text)
+  ```
 - **Local API server:** OpenAI- and Anthropic-compatible, for OpenAI SDKs, Continue, Cline, the GitHub
   Copilot app and Claude Code. Start it in **Models** or with `studio serve`.
 - **Pick the exact model file:** every quantization on Hugging Face, with its size and whether it fits.
